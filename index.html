@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Каталог ARS оптом</title>
+<meta name="claude:search" content="Оптовый каталог электротоваров ARS: розетки, выключатели, ТВ- и интернет-розетки, автоматы, плафоны и галогенные лампы. Покупатель фильтрует по категориям, выбирает цвет и количество и собирает заказ одним сообщением; владелец добавляет и редактирует товары с фото и ценами прямо на странице. Тёмная страница в чёрно-золотых фирменных цветах, как печатный прайс-каталог.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Russo+One&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+/* VOICE  деловой, уверенный: оптовый прайс бренда
+   IDEA   фирменная упаковка ARS — чёрный пакет с золотым знаком; страница как печатный каталог-прайс
+   PICTURE сами изделия: крупные фото в карточках, цвет переключается на фото
+   COLOUR чёрный фон бренда, золото логотипа #F0C06A, белый текст; одна палитра в обеих темах
+   TYPE   Russo One (рублёные буквы, как в логотипе) + Inter
+   LAYOUT шапка и фильтры, сетка карточек 3/2/1, заказ справа на ноутбуке и полосой снизу на телефоне */
+:root{color-scheme:dark;--bg:#0b0b0b;--panel:#151515;--line:#2a2722;--ink:#f3f1ec;--mute:#a7a29a;--gold:#f0c06a;--gold2:#c9993f;--red:#ff7a6b}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.disp{font-family:"Russo One",Inter,sans-serif;font-weight:400;letter-spacing:-.01em;line-height:1.05}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:linear-gradient(180deg,#14110b,#0b0b0b);border-bottom:1px solid var(--line);padding:28px max(5vw,16px) 22px}
+.top-in{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:auto minmax(0,1fr);gap:24px;align-items:center}
+.top img{width:96px;height:auto;display:block}
+.top h1{font-size:clamp(30px,4.2vw,46px);margin:0 0 6px;text-wrap:balance}
+.top p{margin:0;color:var(--mute);max-width:62ch}
+.facts{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:12px;color:var(--gold);font-weight:600;font-size:15px}
+.facts span{white-space:nowrap}
+@media(max-width:700px){.top-in{grid-template-columns:auto minmax(0,1fr)}.top img{width:70px}}
+</style>
+<header class="top">
+  <div class="top-in">
+    <img src="img/logo.png" alt="ARS Trading Co., Ltd">
+    <div>
+      <h1>Электротовары ARS оптом</h1>
+      <p>Премиальное качество и надёжный электромонтаж. Розетки, выключатели, ТВ- и интернет-розетки, автоматы, плафоны и галогены для дома, стройки и магазинов.</p>
+      <div class="facts"><span>Склад в Душанбе</span><span>Новые поставки каждый месяц</span></div>
+    </div>
+  </div>
+</header>
+
+<style>
+.bar{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:10px max(5vw,16px)}
+.bar-in{max-width:1240px;margin:0 auto;display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:10px 16px;min-height:44px;font-weight:600;font-size:15px;white-space:nowrap}
+.chip small{color:var(--mute);font-weight:500;margin-left:4px}
+.chip[aria-pressed=true]{background:var(--gold);color:#16120a;border-color:var(--gold)}
+.chip[aria-pressed=true] small{color:#3a2e16}
+</style>
+<nav class="bar" aria-label="Категории"><div class="bar-in" id="cats"></div></nav>
+
+<style>
+.wrap{max-width:1240px;margin:0 auto;padding:24px max(5vw,16px) 120px;display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:28px;align-items:start}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.ph{aspect-ratio:1/1;background:#000;position:relative;display:grid;place-items:center}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.ph .nof{color:var(--mute);font-size:14px}
+.cat{position:absolute;left:10px;top:10px;background:rgba(0,0,0,.72);color:var(--gold);font-size:13px;font-weight:600;padding:4px 10px;border-radius:999px}
+.body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:10px;flex:1}
+.card h2{font-size:21px;margin:0}
+.desc{margin:0;color:var(--mute);font-size:14px}
+.sw{display:flex;flex-wrap:wrap;gap:8px}
+.dot{display:flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;padding:6px 12px 6px 8px;min-height:40px;background:transparent;font-size:14px}
+.dot i{width:18px;height:18px;border-radius:50%;border:1px solid #555;display:block}
+.dot[aria-pressed=true]{border-color:var(--gold);color:var(--gold)}
+.price{display:flex;justify-content:space-between;align-items:baseline;gap:8px;border-top:1px solid var(--line);padding-top:10px;margin-top:auto}
+.price b{font-size:20px;color:var(--gold);white-space:nowrap}
+.price small{color:var(--mute);font-size:13px}
+.buy{display:flex;gap:8px}
+.qty{display:flex;align-items:center;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.qty button{width:44px;height:44px;background:#1e1e1e;border:0;font-size:20px}
+.qty input{width:64px;height:44px;border:0;background:#0f0f0f;color:var(--ink);text-align:center;font-size:16px}
+.add{flex:1;min-height:44px;border:0;border-radius:10px;background:var(--gold);color:#16120a;font-weight:700}
+.ed{display:flex;gap:8px}
+.ed button{flex:1;min-height:40px;border-radius:10px;border:1px solid var(--line);background:#1b1b1b;font-size:14px}
+.ed .del{color:var(--red)}
+.more{grid-column:1/-1;border:1px dashed var(--gold2);border-radius:16px;padding:18px;color:var(--mute)}
+.more b{color:var(--ink)}
+.more button{margin-top:10px}
+@media(max-width:900px){.wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<main class="wrap">
+  <section>
+    <div class="grid" id="grid"></div>
+    <p style="color:var(--mute);font-size:13px;margin-top:14px">Фото — реальные изделия ARS. Цены и наличие уточняйте у менеджера: каталог обновляется с каждой поставкой.</p>
+    <p id="sync" style="color:var(--mute);font-size:13px"></p>
+  </section>
+
+<style>
+.order{position:sticky;top:80px;background:var(--panel);border:1px solid var(--gold2);border-radius:16px;padding:18px}
+.order h2{font-size:24px;margin:0 0 10px}
+.ol{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:8px;max-height:46vh;overflow:auto}
+.ol li{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;align-items:center;font-size:15px;border-bottom:1px solid var(--line);padding-bottom:8px}
+.ol li span{color:var(--mute);white-space:nowrap}
+.ol li button{background:none;border:0;color:var(--mute);width:36px;height:36px;font-size:18px}
+.tot{display:flex;justify-content:space-between;font-weight:700;margin:6px 0 12px}
+.btn{display:block;width:100%;text-align:center;min-height:46px;border-radius:10px;border:0;font-weight:700;padding:12px 16px;text-decoration:none;margin-top:8px}
+.b1{background:var(--gold);color:#16120a}
+.b2{background:#1f1f1f;color:var(--ink);border:1px solid var(--line)}
+.note{font-size:13px;color:var(--mute);margin-top:10px;white-space:pre-line}
+.mob{display:none}
+@media(max-width:900px){
+ .order{position:fixed;left:0;right:0;bottom:0;top:auto;border-radius:16px 16px 0 0;z-index:9;max-height:80vh;overflow:auto;transform:translateY(calc(100% - 64px));transition:transform .25s}
+ .order.open{transform:none}
+ .mob{display:flex;justify-content:space-between;align-items:center;width:100%;min-height:44px;background:none;border:0;font-weight:700;color:var(--gold);padding:0;margin-bottom:10px}
+ .order h2{display:none}}
+</style>
+  <aside class="order" id="order" aria-label="Заказ">
+    <button class="mob" id="mob"><span id="mobt">Заказ пуст</span><span>▲</span></button>
+    <h2>Ваш заказ</h2>
+    <ul class="ol" id="ol"></ul>
+    <div class="tot"><span>Всего</span><span id="tot">0 шт</span></div>
+    <button class="btn b1" id="copy">Скопировать заказ</button>
+    <a class="btn b2" id="tg" href="#" hidden>Написать в Telegram</a>
+    <a class="btn b2" id="wa" href="#" hidden>Отправить в WhatsApp</a>
+    <button class="btn b2" id="clear">Очистить</button>
+    <p class="note" id="note">Скопируйте заказ и отправьте менеджеру ARS.</p>
+  </aside>
+</main>
+
+<style>
+footer{border-top:1px solid var(--line);padding:28px max(5vw,16px) 110px;color:var(--mute)}
+footer div{max-width:1240px;margin:0 auto;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+footer b{color:var(--gold);font-family:"Russo One",sans-serif;font-weight:400;font-size:20px}
+</style>
+<footer><div><b>ARS — сифате, ки кор мекунад</b><span id="fcont">ARS Trading Co., Ltd · склад: г. Душанбе</span></div></footer>
+
+
+<script>
+{
+// ============ НАСТРОЙКА ============
+// Ссылка на Google-таблицу, опубликованную как CSV (Файл → Поделиться → Опубликовать в интернете → CSV).
+// Пока пусто — сайт берёт товары из файла products.csv в этом репозитории.
+const SHEET_CSV_URL = "";
+// ===================================
+
+const CATS = ["Розетки","Выключатели","ТВ и интернет","Автоматы","Плафоны","Галогены"];
+const COLORS = {"Белый":"#f4f4f2","Чёрный":"#151515","Черный":"#151515","Графит":"#4a4a4a","Серый":"#8a8a8a","Серебристый":"#c4c6c8","Золотой":"#c9a35a","Бежевый":"#e6d6b8","Прозрачный":"#dfe9ee"};
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const hex = c => COLORS[c] || "#888888";
+
+let products = [], contacts = {}, cat = "Все", sel = {}, cart = [];
+try { cart = JSON.parse(localStorage.getItem("ars-cart") || "[]"); } catch(e) {}
+const saveCart = () => { try { localStorage.setItem("ars-cart", JSON.stringify(cart)); } catch(e) {} };
+
+// простой разбор CSV (поддерживает кавычки и запятые внутри текста)
+function parseCSV(t){
+  const rows = []; let row = [], f = "", q = false;
+  for (let i = 0; i < t.length; i++) {
+    const c = t[i];
+    if (q) { if (c === '"' && t[i+1] === '"') { f += '"'; i++; } else if (c === '"') q = false; else f += c; }
+    else if (c === '"') q = true;
+    else if (c === ",") { row.push(f); f = ""; }
+    else if (c === "\n" || c === "\r") { if (c === "\r" && t[i+1] === "\n") i++; row.push(f); rows.push(row); row = []; f = ""; }
+    else f += c;
+  }
+  if (f || row.length) { row.push(f); rows.push(row); }
+  return rows.filter(r => r.some(x => x.trim()));
+}
+// фото: путь в репозитории (img/...), прямая https-ссылка или ссылка Google Drive
+function imgUrl(v){
+  v = String(v || "").trim(); if (!v) return "";
+  const m = v.match(/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?(?:export=\w+&)?id=)([\w-]+)/);
+  if (m) return "https://drive.google.com/thumbnail?id=" + m[1] + "&sz=w1000";
+  if (v.startsWith("https://") || /^img\/[\w.\-\/]+$/.test(v)) return v;
+  return "";
+}
+function build(rows){
+  const h = rows[0].map(x => x.trim().toLowerCase()), col = n => h.indexOf(n);
+  const I = {id:col("id"), cat:col("категория"), name:col("название"), desc:col("описание"), price:col("цена"), c:col("цвет"), img:col("фото"), ord:col("порядок")};
+  const map = new Map(); contacts = {};
+  rows.slice(1).forEach((r, n) => {
+    const g = k => (I[k] >= 0 ? (r[I[k]] || "") : "").trim();
+    if (g("cat").toUpperCase() === "КОНТАКТЫ") { contacts[g("id").toLowerCase()] = g("name"); return; }
+    if (!g("name")) return;
+    const id = g("id") || ("row" + n);
+    if (!map.has(id)) map.set(id, {id, cat:g("cat") || "Другое", name:g("name"), desc:g("desc"),
+      price: parseFloat(g("price").replace(",", ".")) || 0, order: parseFloat(g("ord")) || 1000 + n, v:[]});
+    map.get(id).v.push({c:g("c"), img:imgUrl(g("img"))});
+  });
+  products = [...map.values()];
+}
+
+function allCats(){ return [...CATS, ...new Set(products.map(p => p.cat).filter(c => !CATS.includes(c)))]; }
+function renderCats(){
+  $("#cats").innerHTML = ["Все", ...allCats()].map(c => {
+    const n = c === "Все" ? products.length : products.filter(p => p.cat === c).length;
+    return `<button class="chip" aria-pressed="${c===cat}" data-c="${esc(c)}">${esc(c)}<small>${n}</small></button>`;
+  }).join("");
+}
+function renderGrid(){
+  const items = products.filter(p => cat === "Все" || p.cat === cat).sort((a,b) => a.order - b.order);
+  const cards = items.map(p => {
+    const vi = Math.min(sel[p.id] || 0, p.v.length - 1), v = p.v[vi];
+    const ph = v.img ? `<img src="${esc(v.img)}" alt="${esc(p.name)}" loading="lazy">` : `<span class="nof">Фото скоро</span>`;
+    const sw = p.v.some(x => x.c) ? `<div class="sw">${p.v.map((x,i) => `<button class="dot" aria-pressed="${i===vi}" data-p="${esc(p.id)}" data-v="${i}"><i style="background:${hex(x.c)}"></i>${esc(x.c || "Вариант " + (i+1))}</button>`).join("")}</div>` : "";
+    const pr = p.price > 0 ? `<b>${esc(p.price)} сом.</b><small>за шт, опт</small>` : `<b>По запросу</b><small>оптовая цена</small>`;
+    return `<article class="card"><div class="ph">${ph}<span class="cat">${esc(p.cat)}</span></div>
+      <div class="body"><h2>${esc(p.name)}</h2>${p.desc ? `<p class="desc">${esc(p.desc)}</p>` : ""}${sw}
+        <div class="price">${pr}</div>
+        <div class="buy"><div class="qty"><button data-m="${esc(p.id)}" aria-label="Меньше">−</button><input id="q-${esc(p.id)}" type="number" inputmode="numeric" min="1" value="10" aria-label="Количество"><button data-pl="${esc(p.id)}" aria-label="Больше">+</button></div>
+        <button class="add" data-a="${esc(p.id)}">В заказ</button></div></div></article>`;
+  }).join("");
+  const tail = !items.length && cat !== "Все"
+    ? `<div class="more"><b>${esc(cat)}: товары скоро появятся в каталоге.</b> Наличие уточняйте у менеджера.</div>`
+    : `<div class="more"><b>В ассортименте есть и другие модели.</b> Спрашивайте у менеджера: новинки приходят с каждой поставкой.</div>`;
+  $("#grid").innerHTML = cards + tail;
+}
+const label = x => x.name + (x.color ? ", " + x.color.toLowerCase() : "");
+function orderText(){ return "Заказ ARS:\n" + cart.map((x,i) => `${i+1}) ${label(x)} — ${x.q} шт`).join("\n"); }
+function renderOrder(){
+  const n = cart.reduce((s,x) => s + x.q, 0);
+  $("#ol").innerHTML = cart.length ? cart.map((x,i) => `<li>${esc(label(x))}<span>${x.q} шт</span><button data-r="${i}" aria-label="Убрать">×</button></li>`).join("")
+    : `<li style="display:block;border:0;color:var(--mute)">Добавьте товары кнопкой «В заказ».</li>`;
+  $("#tot").textContent = n + " шт";
+  $("#mobt").textContent = cart.length ? `Заказ: ${cart.length} поз., ${n} шт` : "Заказ пуст";
+  const tg = String(contacts.telegram || "").replace(/^@/, "").replace(/[^A-Za-z0-9_]/g, ""), wa = String(contacts.whatsapp || "").replace(/\D/g, "");
+  $("#tg").hidden = !tg; if (tg) $("#tg").href = "https://t.me/" + tg;
+  $("#wa").hidden = !wa; if (wa) $("#wa").href = "https://wa.me/" + wa + "?text=" + encodeURIComponent(orderText());
+  $("#fcont").textContent = "ARS Trading Co., Ltd · склад: г. Душанбе" + (contacts.phone ? " · тел. " + contacts.phone : "");
+  saveCart();
+}
+function renderAll(){ renderCats(); renderGrid(); renderOrder(); }
+
+document.addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  if (b.dataset.c) { cat = b.dataset.c; renderCats(); renderGrid(); }
+  else if (b.dataset.p) { sel[b.dataset.p] = +b.dataset.v; renderGrid(); }
+  else if (b.dataset.m || b.dataset.pl) { const inp = document.getElementById("q-" + (b.dataset.m || b.dataset.pl)); inp.value = Math.max(1, (+inp.value || 0) + (b.dataset.m ? -10 : 10)); }
+  else if (b.dataset.a) {
+    const p = products.find(x => x.id === b.dataset.a), v = p.v[sel[p.id] || 0], q = Math.max(1, parseInt(document.getElementById("q-" + p.id).value) || 1), key = p.id + "|" + v.c;
+    const ex = cart.find(x => x.key === key); ex ? ex.q += q : cart.push({key, name:p.name, color:v.c, q});
+    renderOrder(); b.textContent = "Добавлено ✓"; setTimeout(() => b.textContent = "В заказ", 1200);
+  }
+  else if (b.dataset.r) { cart.splice(+b.dataset.r, 1); renderOrder(); }
+  else if (b.id === "clear") { cart = []; renderOrder(); }
+  else if (b.id === "mob") $("#order").classList.toggle("open");
+  else if (b.id === "copy") {
+    if (!cart.length) { $("#note").textContent = "Сначала добавьте товары в заказ."; return; }
+    navigator.clipboard.writeText(orderText()).then(() => { $("#note").textContent = "Заказ скопирован. Вставьте его в сообщение менеджеру ARS."; })
+      .catch(() => { $("#note").textContent = "Скопируйте текст заказа вручную:\n" + orderText(); });
+  }
+});
+
+// загрузка товаров: сначала Google-таблица, если не вышло — products.csv
+(async () => {
+  $("#grid").innerHTML = `<div class="more">Загружаю каталог…</div>`;
+  for (const url of [SHEET_CSV_URL, "products.csv"].filter(Boolean)) {
+    try {
+      const r = await fetch(url + (url.includes("?") ? "&" : "?") + "t=" + Date.now());
+      if (!r.ok) throw 0;
+      const rows = parseCSV(await r.text());
+      if (rows.length > 1) { build(rows); renderAll(); return; }
+    } catch(e) {}
+  }
+  $("#grid").innerHTML = `<div class="more"><b>Каталог временно не загрузился.</b> Обновите страницу или напишите менеджеру ARS.</div>`;
+  renderOrder();
+})();
+renderOrder();
+}
+</script>
+</body>
+</html>
